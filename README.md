@@ -31,7 +31,7 @@ Everything is deterministic: the same batches always produce the same orders.
 Stdlib only, no network, no clock, no randomness. The strategy was tuned on the
 kit's dev window with a local replay simulator and verified with
 `grade-local`; on dev it is slightly profitable (+0.013 SOL, 80 round trips
-over 80 coins, 31 wins) with a 0.06% max drawdown. Honest caveat: the edge is
+over 80 coins, 31 wins) with a 1.06% max drawdown. Honest caveat: the edge is
 thin and regime-dependent — see the tuning note in `main.ts`.
 
 ## Run
