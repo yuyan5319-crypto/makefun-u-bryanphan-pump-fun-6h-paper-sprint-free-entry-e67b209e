@@ -15,14 +15,14 @@ sizes small, takes profit fast, cuts losers faster, and never holds long enough
 to ride a slow bleed to zero:
 
 - **Entry (age 2–150 slots after creation):** real SOL reserve 0.5–40 SOL,
-  creator's own create-slot buy ≤ 2.5 SOL, creator has not sold, ≥ 8 trades and
+  creator's own create-slot buy ≤ 1 SOL, creator has not sold, ≥ 8 trades and
   ≥ 5 distinct non-creator buyers, sells by others ≤ 15% of buys, price already
   up 20–80% from creation (flat coins never produced a +50% runner on the dev
   window), net SOL flowing in over the last 20 slots with ≥ 3 distinct buyers,
   price within 15% of the window high.
 - **Size:** 0.08 SOL per coin, capped at 1% of the curve's real SOL reserve
   (the harness cap), minimum 0.01 SOL per buy.
-- **Exits:** take profit +20%, stop loss −10%, trailing stop once up 20%,
+- **Exits:** take profit +15%, stop loss −10%, trailing stop once up 20%,
   max hold 300 slots (~2 minutes), exit at once if the creator sells, exit if
   the coin goes 400 slots without a trade. Completed curves are closed by the
   replay.
@@ -30,8 +30,9 @@ to ride a slow bleed to zero:
 Everything is deterministic: the same batches always produce the same orders.
 Stdlib only, no network, no clock, no randomness. The strategy was tuned on the
 kit's dev window with a local replay simulator and verified with
-`grade-local`; on dev it is slightly profitable (+0.043 SOL, 93 round trips
-over 93 coins, 37% win rate) with a 0.06% max drawdown.
+`grade-local`; on dev it is slightly profitable (+0.013 SOL, 80 round trips
+over 80 coins, 31 wins) with a 0.06% max drawdown. Honest caveat: the edge is
+thin and regime-dependent — see the tuning note in `main.ts`.
 
 ## Run
 

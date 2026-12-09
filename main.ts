@@ -9,12 +9,18 @@
 // creator not selling), size small, take profit fast, cut losers faster, and never hold
 // long enough to ride a slow bleed to zero. A completed curve is closed by the replay.
 //
-// Tuning (dev window, ~200 local replay sweeps): the entry bar that matters most is the
-// run-up — flat coins (0–20% above creation) never produced a +50% runner, while the
-// 20–80% band holds all of them. Short holds win: a 300-slot cap beats 1200, and a
-// +20% take-profit beats +40% or wider (wide targets just collect stop losses). Partial
-// take-profits, trailing stops and fade exits were all tried and all lost money on dev,
-// so they stay off by default.
+// Tuning (dev window, ~250 local replay sweeps against a bit-for-bit replica of the
+// grader, including its exact failed-tx draws): the entry bars that matter most are
+// the run-up and the creator's own buy — flat coins (0–20% above creation) never
+// produced a +50% runner, while the 20–80% band holds all of them, and launches
+// where the creator bought more than ~1 SOL at creation dump on buyers far more
+// often. Short holds win: a 300-slot cap beats 1200, and a +15–20% take-profit beats
+// +40% or wider (wide targets just collect stop losses). Partial take-profits,
+// trailing stops and fade exits were all tried and all lost money on dev, so they
+// stay off by default. Honest caveat: the dev edge is thin (about breakeven) and
+// regime-dependent — the first 12h of dev lost ~0.08 SOL for every config tried
+// while the second 12h gained ~0.10 — so these settings are the least-bad
+// flat region of the grid, not a sharp optimum.
 //
 // Protocol (see protocol.schema.json): the harness sends NDJSON lines on stdin -- a
 // `hello`, then one `batch` per slot carrying events, then `done`. We answer each batch
@@ -77,7 +83,7 @@ export const DEFAULT_PARAMS: Params = {
   maxAge: 150,
   minRqSol: 0.5,
   maxRqSol: 40,
-  maxDevBuySol: 2.5,
+  maxDevBuySol: 1.0,
   minTrades: 8,
   minBuyers: 5,
   maxSellRatioBps: 1500,
@@ -89,7 +95,7 @@ export const DEFAULT_PARAMS: Params = {
   nearHighBps: 8500,
   stakeSol: 0.08,
   minBuySol: 0.01,
-  tpBps: 2000,
+  tpBps: 1500,
   slBps: 1000,
   tp1Bps: 0,
   tp1PartBps: 5000,
